@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+reports/
+test-results/
+playwright-report/
+.env
+.idea/
+.vscode/
