@@ -45,6 +45,8 @@ class Policy(Base):
     product: Mapped[str] = mapped_column(String(50), nullable=False)
     coverage_limit: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="ACTIVE")
+    # The price for one year in RM.
+    annual_premium: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
 
 class Claim(Base):
@@ -77,3 +79,49 @@ class IdempotencyRecord(Base):
     request_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     status_code: Mapped[int | None] = mapped_column(Integer, nullable=True)
     response_body: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Payment(Base):
+    """Money paid for a claim. claim_id is unique, so the database itself prevents a double payment."""
+
+    __tablename__ = "payments"
+    __table_args__ = (
+        UniqueConstraint("claim_id", name="uq_payments_claim"),
+        CheckConstraint("amount > 0", name="ck_payments_amount_positive"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    claim_id: Mapped[int] = mapped_column(ForeignKey("claims.id"), nullable=False)
+    amount: Mapped[int] = mapped_column(Integer, nullable=False)
+    paid_by: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    paid_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+
+class ClaimNote(Base):
+    """A message on a claim, written by its owner or an adjuster."""
+
+    __tablename__ = "claim_notes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    claim_id: Mapped[int] = mapped_column(ForeignKey("claims.id"), nullable=False)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    text: Mapped[str] = mapped_column(String(500), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+
+class ClaimEvent(Base):
+    """One line of history: SUBMITTED, APPROVED, REJECTED or PAID. Lines are only ever added."""
+
+    __tablename__ = "claim_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    claim_id: Mapped[int] = mapped_column(ForeignKey("claims.id"), nullable=False)
+    event: Mapped[str] = mapped_column(String(20), nullable=False)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )

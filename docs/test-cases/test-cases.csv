@@ -1,57 +1,130 @@
-ID,Title,Layer,Priority,Type,Automated test
-TC-API-001,Login with valid credentials returns token,API,High,Automated,tests/api/test_auth.py::test_login_with_valid_credentials_returns_token
-TC-API-002,Login with wrong password is rejected,API,High,Automated,tests/api/test_auth.py::test_login_with_wrong_password_is_rejected
-TC-API-003,Login without password is rejected as invalid,API,High,Automated,tests/api/test_auth.py::test_login_without_password_is_rejected_as_invalid
-TC-API-004,Claims endpoint requires a token,API,High,Automated,tests/api/test_auth.py::test_claims_endpoint_requires_a_token
-TC-API-005,Customer cannot approve a claim,API,High,Automated,tests/api/test_auth.py::test_customer_cannot_approve_a_claim
-TC-API-006,Adjuster cannot submit a claim,API,High,Automated,tests/api/test_auth.py::test_adjuster_cannot_submit_a_claim
-TC-API-010,Create claim returns pending claim,API,High,Automated,tests/api/test_claims.py::test_create_claim_returns_pending_claim
-TC-API-011,Amount equal to coverage limit is accepted,API,High,Automated,tests/api/test_claims.py::test_amount_equal_to_coverage_limit_is_accepted
-TC-API-012,Amount must be greater than zero,API,High,Automated,tests/api/test_claims.py::test_amount_must_be_greater_than_zero
-TC-API-013,Amount one above coverage limit is rejected,API,High,Automated,tests/api/test_claims.py::test_amount_one_above_coverage_limit_is_rejected
-TC-API-014,Blank reason is rejected,API,High,Automated,tests/api/test_claims.py::test_blank_reason_is_rejected
-TC-API-015,Reason longer than 200 characters is rejected,API,High,Automated,tests/api/test_claims.py::test_reason_longer_than_200_characters_is_rejected
-TC-API-016,Amount must be a number,API,High,Automated,tests/api/test_claims.py::test_amount_must_be_a_number
-TC-API-017,Missing policy id is rejected,API,High,Automated,tests/api/test_claims.py::test_missing_policy_id_is_rejected
-TC-API-018,Expired policy cannot be claimed,API,High,Automated,tests/api/test_claims.py::test_expired_policy_cannot_be_claimed
-TC-API-019,Cannot claim on another customers policy,API,High,Automated,tests/api/test_claims.py::test_cannot_claim_on_another_customers_policy
-TC-API-020,Unknown policy returns not found,API,High,Automated,tests/api/test_claims.py::test_unknown_policy_returns_not_found
-TC-API-021,Get claim by id,API,High,Automated,tests/api/test_claims.py::test_get_claim_by_id
-TC-API-022,Customer cannot read another customers claim,API,High,Automated,tests/api/test_claims.py::test_customer_cannot_read_another_customers_claim
-TC-API-023,Claim list shows only own claims,API,High,Automated,tests/api/test_claims.py::test_claim_list_shows_only_own_claims
-TC-API-024,Adjuster sees all claims,API,High,Automated,tests/api/test_claims.py::test_adjuster_sees_all_claims
-TC-API-025,Adjuster can approve a pending claim,API,High,Automated,tests/api/test_claims.py::test_adjuster_can_approve_a_pending_claim
-TC-API-026,Adjuster can reject a pending claim,API,High,Automated,tests/api/test_claims.py::test_adjuster_can_reject_a_pending_claim
-TC-API-027,Approving twice returns conflict,API,High,Automated,tests/api/test_claims.py::test_approving_twice_returns_conflict
-TC-API-028,Cannot reject a claim that is already approved,API,High,Automated,tests/api/test_claims.py::test_cannot_reject_a_claim_that_is_already_approved
-TC-API-029,Deciding an unknown claim returns not found,API,High,Automated,tests/api/test_claims.py::test_deciding_an_unknown_claim_returns_not_found
-TC-CON-001,Approve and reject at the same time only one wins,API,High,Automated,tests/api/test_concurrency.py::test_approve_and_reject_at_the_same_time_only_one_wins
-TC-CON-002,Five parallel approvals only one succeeds,API,High,Automated,tests/api/test_concurrency.py::test_five_parallel_approvals_only_one_succeeds
-TC-CON-003,Twenty parallel submissions create twenty distinct claims,API,High,Automated,tests/api/test_concurrency.py::test_twenty_parallel_submissions_create_twenty_distinct_claims
-TC-DB-001,Expected tables exist,Database,Medium,Automated,tests/db/test_db_validation.py::test_expected_tables_exist
-TC-DB-002,Database rejects a non positive claim amount,Database,Medium,Automated,tests/db/test_db_validation.py::test_database_rejects_a_non_positive_claim_amount
-TC-DB-003,Database rejects a claim for an unknown policy,Database,Medium,Automated,tests/db/test_db_validation.py::test_database_rejects_a_claim_for_an_unknown_policy
-TC-DB-004,Database rejects an unknown claim status,Database,Medium,Automated,tests/db/test_db_validation.py::test_database_rejects_an_unknown_claim_status
-TC-DB-005,Idempotency key is unique per user,Database,Medium,Automated,tests/db/test_db_validation.py::test_idempotency_key_is_unique_per_user
-TC-DB-006,Claim created by the api is stored correctly,Database,Medium,Automated,tests/db/test_db_validation.py::test_claim_created_by_the_api_is_stored_correctly
-TC-DB-007,Rejected request leaves no row behind,Database,Medium,Automated,tests/db/test_db_validation.py::test_rejected_request_leaves_no_row_behind
-TC-DB-008,Decision is recorded with the deciding user,Database,Medium,Automated,tests/db/test_db_validation.py::test_decision_is_recorded_with_the_deciding_user
-TC-DB-009,No claim points to a missing policy,Database,Medium,Automated,tests/db/test_db_validation.py::test_no_claim_points_to_a_missing_policy
-TC-DB-010,Idempotency record stores the original response,Database,Medium,Automated,tests/db/test_db_validation.py::test_idempotency_record_stores_the_original_response
-TC-IDEM-001,Same key and payload creates one claim,API,High,Automated,tests/api/test_idempotency.py::test_same_key_and_payload_creates_one_claim
-TC-IDEM-002,Replayed response is marked as a replay,API,High,Automated,tests/api/test_idempotency.py::test_replayed_response_is_marked_as_a_replay
-TC-IDEM-003,Same key with different payload is rejected,API,High,Automated,tests/api/test_idempotency.py::test_same_key_with_different_payload_is_rejected
-TC-IDEM-004,Different keys with same payload create two claims,API,High,Automated,tests/api/test_idempotency.py::test_different_keys_with_same_payload_create_two_claims
-TC-IDEM-005,Requests without a key are not deduplicated,API,High,Automated,tests/api/test_idempotency.py::test_requests_without_a_key_are_not_deduplicated
-TC-IDEM-006,Ten parallel requests with one key create one claim,API,High,Automated,tests/api/test_idempotency.py::test_ten_parallel_requests_with_one_key_create_one_claim
-TC-IDEM-007,A key is scoped to the user who sent it,API,High,Automated,tests/api/test_idempotency.py::test_a_key_is_scoped_to_the_user_who_sent_it
-TC-IDEM-008,A failed validation does not use up the key,API,High,Automated,tests/api/test_idempotency.py::test_a_failed_validation_does_not_use_up_the_key
-TC-WEB-001,Customer can log in,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_customer_can_log_in
-TC-WEB-002,Wrong password shows an error and stays on login,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_wrong_password_shows_an_error_and_stays_on_login
-TC-WEB-003,Customer submits a claim and sees it pending,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_customer_submits_a_claim_and_sees_it_pending
-TC-WEB-004,Invalid amount shows a validation message,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_invalid_amount_shows_a_validation_message
-TC-WEB-005,Amount over the limit shows the server error,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_amount_over_the_limit_shows_the_server_error
-TC-WEB-006,Double click on submit creates only one claim,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_double_click_on_submit_creates_only_one_claim
-TC-WEB-007,Adjuster can approve a claim,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_adjuster_can_approve_a_claim
-TC-WEB-008,Customer does not see decision buttons,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_customer_does_not_see_decision_buttons
-TC-WEB-009,Logout returns to the login form,Web UI,Medium,Automated,tests/web/test_claim_flow.py::test_logout_returns_to_the_login_form
+ID,Title,Layer,Priority,Type,Tags,Automated test
+TC-API-001,Login with valid credentials returns token,API,High,Automated,smoke regression,tests/api/test_auth.py::test_login_with_valid_credentials_returns_token
+TC-API-002,Login with wrong password is rejected,API,High,Automated,sanity regression,tests/api/test_auth.py::test_login_with_wrong_password_is_rejected
+TC-API-003,Login without password is rejected as invalid,API,High,Automated,regression,tests/api/test_auth.py::test_login_without_password_is_rejected_as_invalid
+TC-API-004,Claims endpoint requires a token,API,High,Automated,sanity regression,tests/api/test_auth.py::test_claims_endpoint_requires_a_token
+TC-API-005,Customer cannot approve a claim,API,High,Automated,sanity regression,tests/api/test_auth.py::test_customer_cannot_approve_a_claim
+TC-API-006,Adjuster cannot submit a claim,API,High,Automated,regression,tests/api/test_auth.py::test_adjuster_cannot_submit_a_claim
+TC-API-010,Create claim returns pending claim,API,High,Automated,smoke regression,tests/api/test_claims.py::test_create_claim_returns_pending_claim
+TC-API-011,Amount equal to coverage limit is accepted,API,High,Automated,sanity regression,tests/api/test_claims.py::test_amount_equal_to_coverage_limit_is_accepted
+TC-API-012,Amount must be greater than zero,API,High,Automated,regression,tests/api/test_claims.py::test_amount_must_be_greater_than_zero
+TC-API-013,Amount one above coverage limit is rejected,API,High,Automated,sanity regression,tests/api/test_claims.py::test_amount_one_above_coverage_limit_is_rejected
+TC-API-014,Blank reason is rejected,API,High,Automated,regression,tests/api/test_claims.py::test_blank_reason_is_rejected
+TC-API-015,Reason longer than 200 characters is rejected,API,High,Automated,regression,tests/api/test_claims.py::test_reason_longer_than_200_characters_is_rejected
+TC-API-016,Amount must be a number,API,High,Automated,regression,tests/api/test_claims.py::test_amount_must_be_a_number
+TC-API-017,Missing policy id is rejected,API,High,Automated,regression,tests/api/test_claims.py::test_missing_policy_id_is_rejected
+TC-API-018,Expired policy cannot be claimed,API,High,Automated,regression,tests/api/test_claims.py::test_expired_policy_cannot_be_claimed
+TC-API-019,Cannot claim on another customers policy,API,High,Automated,regression,tests/api/test_claims.py::test_cannot_claim_on_another_customers_policy
+TC-API-020,Unknown policy returns not found,API,High,Automated,regression,tests/api/test_claims.py::test_unknown_policy_returns_not_found
+TC-API-021,Get claim by id,API,High,Automated,regression,tests/api/test_claims.py::test_get_claim_by_id
+TC-API-022,Customer cannot read another customers claim,API,High,Automated,sanity regression,tests/api/test_claims.py::test_customer_cannot_read_another_customers_claim
+TC-API-023,Claim list shows only own claims,API,High,Automated,regression,tests/api/test_claims.py::test_claim_list_shows_only_own_claims
+TC-API-024,Adjuster sees all claims,API,High,Automated,regression,tests/api/test_claims.py::test_adjuster_sees_all_claims
+TC-API-025,Adjuster can approve a pending claim,API,High,Automated,smoke regression,tests/api/test_claims.py::test_adjuster_can_approve_a_pending_claim
+TC-API-026,Adjuster can reject a pending claim,API,High,Automated,sanity regression,tests/api/test_claims.py::test_adjuster_can_reject_a_pending_claim
+TC-API-027,Approving twice returns conflict,API,High,Automated,sanity regression,tests/api/test_claims.py::test_approving_twice_returns_conflict
+TC-API-028,Cannot reject a claim that is already approved,API,High,Automated,regression,tests/api/test_claims.py::test_cannot_reject_a_claim_that_is_already_approved
+TC-API-029,Deciding an unknown claim returns not found,API,High,Automated,regression,tests/api/test_claims.py::test_deciding_an_unknown_claim_returns_not_found
+TC-CON-001,Approve and reject at the same time only one wins,API,High,Automated,regression,tests/api/test_concurrency.py::test_approve_and_reject_at_the_same_time_only_one_wins
+TC-CON-002,Five parallel approvals only one succeeds,API,High,Automated,sanity regression,tests/api/test_concurrency.py::test_five_parallel_approvals_only_one_succeeds
+TC-CON-003,Twenty parallel submissions create twenty distinct claims,API,High,Automated,regression,tests/api/test_concurrency.py::test_twenty_parallel_submissions_create_twenty_distinct_claims
+TC-DASH-001,Totals follow a claim from start to payment,API,Medium,Automated,sanity regression,tests/api/test_dashboard.py::test_totals_follow_a_claim_from_start_to_payment
+TC-DASH-002,Rejected claim adds no money,API,Medium,Automated,regression,tests/api/test_dashboard.py::test_rejected_claim_adds_no_money
+TC-DASH-003,Totals count only own claims,API,Medium,Automated,regression,tests/api/test_dashboard.py::test_totals_count_only_own_claims
+TC-DASH-004,Totals need a login,API,Medium,Automated,regression,tests/api/test_dashboard.py::test_totals_need_a_login
+TC-DASH-101,Dashboard agrees with sql,Database,Medium,Automated,regression,tests/db/test_feature_tables.py::test_dashboard_agrees_with_sql
+TC-DASH-201,Page shows the same total as the api,Web UI,Medium,Automated,regression,tests/web/test_claims_page.py::test_page_shows_the_same_total_as_the_api
+TC-DB-001,Expected tables exist,Database,Medium,Automated,smoke regression,tests/db/test_db_validation.py::test_expected_tables_exist
+TC-DB-002,Database rejects a non positive claim amount,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_database_rejects_a_non_positive_claim_amount
+TC-DB-003,Database rejects a claim for an unknown policy,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_database_rejects_a_claim_for_an_unknown_policy
+TC-DB-004,Database rejects an unknown claim status,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_database_rejects_an_unknown_claim_status
+TC-DB-005,Idempotency key is unique per user,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_idempotency_key_is_unique_per_user
+TC-DB-006,Claim created by the api is stored correctly,Database,Medium,Automated,sanity regression,tests/db/test_db_validation.py::test_claim_created_by_the_api_is_stored_correctly
+TC-DB-007,Rejected request leaves no row behind,Database,Medium,Automated,sanity regression,tests/db/test_db_validation.py::test_rejected_request_leaves_no_row_behind
+TC-DB-008,Decision is recorded with the deciding user,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_decision_is_recorded_with_the_deciding_user
+TC-DB-009,No claim points to a missing policy,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_no_claim_points_to_a_missing_policy
+TC-DB-010,Idempotency record stores the original response,Database,Medium,Automated,regression,tests/db/test_db_validation.py::test_idempotency_record_stores_the_original_response
+TC-E2E-001,Claim is submitted approved and paid,End to end,High,Automated,sanity regression,tests/e2e/test_claim_journeys.py::test_claim_is_submitted_approved_and_paid
+TC-E2E-002,New policy can be bought and claimed,End to end,High,Automated,regression,tests/e2e/test_claim_journeys.py::test_new_policy_can_be_bought_and_claimed
+TC-E2E-003,Rejected claim is never paid,End to end,High,Automated,regression,tests/e2e/test_claim_journeys.py::test_rejected_claim_is_never_paid
+TC-HIST-001,History tells the whole story in order,API,Medium,Automated,sanity regression,tests/api/test_history.py::test_history_tells_the_whole_story_in_order
+TC-HIST-002,Refused actions leave no line,API,Medium,Automated,regression,tests/api/test_history.py::test_refused_actions_leave_no_line
+TC-HIST-003,Another customer cannot read the history,API,Medium,Automated,regression,tests/api/test_history.py::test_another_customer_cannot_read_the_history
+TC-HIST-004,History cannot be changed or deleted,API,Medium,Automated,regression,tests/api/test_history.py::test_history_cannot_be_changed_or_deleted
+TC-HIST-101,Retried submission adds one history line,Database,Medium,Automated,regression,tests/db/test_feature_tables.py::test_retried_submission_adds_one_history_line
+TC-IDEM-001,Same key and payload creates one claim,API,High,Automated,sanity regression,tests/api/test_idempotency.py::test_same_key_and_payload_creates_one_claim
+TC-IDEM-002,Replayed response is marked as a replay,API,High,Automated,regression,tests/api/test_idempotency.py::test_replayed_response_is_marked_as_a_replay
+TC-IDEM-003,Same key with different payload is rejected,API,High,Automated,sanity regression,tests/api/test_idempotency.py::test_same_key_with_different_payload_is_rejected
+TC-IDEM-004,Different keys with same payload create two claims,API,High,Automated,regression,tests/api/test_idempotency.py::test_different_keys_with_same_payload_create_two_claims
+TC-IDEM-005,Requests without a key are not deduplicated,API,High,Automated,regression,tests/api/test_idempotency.py::test_requests_without_a_key_are_not_deduplicated
+TC-IDEM-006,Ten parallel requests with one key create one claim,API,High,Automated,regression,tests/api/test_idempotency.py::test_ten_parallel_requests_with_one_key_create_one_claim
+TC-IDEM-007,A key is scoped to the user who sent it,API,High,Automated,regression,tests/api/test_idempotency.py::test_a_key_is_scoped_to_the_user_who_sent_it
+TC-IDEM-008,A failed validation does not use up the key,API,High,Automated,regression,tests/api/test_idempotency.py::test_a_failed_validation_does_not_use_up_the_key
+TC-NOTE-001,Customer and adjuster can talk,API,High,Automated,sanity regression,tests/api/test_notes.py::test_customer_and_adjuster_can_talk
+TC-NOTE-002,Another customer cannot read notes,API,High,Automated,sanity regression,tests/api/test_notes.py::test_another_customer_cannot_read_notes
+TC-NOTE-003,Another customer cannot write notes,API,High,Automated,regression,tests/api/test_notes.py::test_another_customer_cannot_write_notes
+TC-NOTE-004,Notes need a login,API,High,Automated,regression,tests/api/test_notes.py::test_notes_need_a_login
+TC-NOTE-005,Note length,API,High,Automated,regression,tests/api/test_notes.py::test_note_length
+TC-NOTE-006,Special characters come back unchanged,API,High,Automated,regression,tests/api/test_notes.py::test_special_characters_come_back_unchanged
+TC-NOTE-007,Notes on an unknown claim,API,High,Automated,regression,tests/api/test_notes.py::test_notes_on_an_unknown_claim
+TC-NOTE-101,Note is stored trimmed with its author,Database,High,Automated,regression,tests/db/test_feature_tables.py::test_note_is_stored_trimmed_with_its_author
+TC-NOTE-201,Customer adds a note,Web UI,High,Automated,sanity regression,tests/web/test_claims_page.py::test_customer_adds_a_note
+TC-NOTE-202,Html in a note is shown as text,Web UI,High,Automated,regression,tests/web/test_claims_page.py::test_html_in_a_note_is_shown_as_text
+TC-PAY-001,Approved claim is paid in full,API,High,Automated,sanity regression,tests/api/test_payments.py::test_approved_claim_is_paid_in_full
+TC-PAY-002,Pending claim cannot be paid,API,High,Automated,sanity regression,tests/api/test_payments.py::test_pending_claim_cannot_be_paid
+TC-PAY-003,Rejected claim cannot be paid,API,High,Automated,regression,tests/api/test_payments.py::test_rejected_claim_cannot_be_paid
+TC-PAY-004,Claim cannot be paid twice,API,High,Automated,sanity regression,tests/api/test_payments.py::test_claim_cannot_be_paid_twice
+TC-PAY-005,Five payments at the same time pay once,API,High,Automated,regression,tests/api/test_payments.py::test_five_payments_at_the_same_time_pay_once
+TC-PAY-006,Customer cannot pay their own claim,API,High,Automated,regression,tests/api/test_payments.py::test_customer_cannot_pay_their_own_claim
+TC-PAY-007,Paying an unknown claim,API,High,Automated,regression,tests/api/test_payments.py::test_paying_an_unknown_claim
+TC-PAY-008,Who can see a payment,API,High,Automated,regression,tests/api/test_payments.py::test_who_can_see_a_payment
+TC-PAY-101,Payment row matches the claim,Database,High,Automated,sanity regression,tests/db/test_feature_tables.py::test_payment_row_matches_the_claim
+TC-PAY-102,Refused payment stores nothing,Database,High,Automated,regression,tests/db/test_feature_tables.py::test_refused_payment_stores_nothing
+TC-PAY-103,Database itself refuses a second payment,Database,High,Automated,regression,tests/db/test_feature_tables.py::test_database_itself_refuses_a_second_payment
+TC-PAY-201,Adjuster pays an approved claim,Web UI,High,Automated,sanity regression,tests/web/test_claims_page.py::test_adjuster_pays_an_approved_claim
+TC-PAY-202,No pay button on a pending claim,Web UI,High,Automated,regression,tests/web/test_claims_page.py::test_no_pay_button_on_a_pending_claim
+TC-PAY-203,Paying from an old page shows the reason,Web UI,High,Automated,regression,tests/web/test_claims_page.py::test_paying_from_an_old_page_shows_the_reason
+TC-POL-001,Quote returns a price,API,Medium,Automated,smoke regression,tests/api/test_policies.py::test_quote_returns_a_price
+TC-POL-002,Price for each product and age group,API,Medium,Automated,regression,tests/api/test_policies.py::test_price_for_each_product_and_age_group
+TC-POL-003,Price at the edges of each age group,API,Medium,Automated,sanity regression,tests/api/test_policies.py::test_price_at_the_edges_of_each_age_group
+TC-POL-004,Invalid age is refused,API,Medium,Automated,regression,tests/api/test_policies.py::test_invalid_age_is_refused
+TC-POL-005,Coverage limits,API,Medium,Automated,regression,tests/api/test_policies.py::test_coverage_limits
+TC-POL-006,Unknown product is refused,API,Medium,Automated,regression,tests/api/test_policies.py::test_unknown_product_is_refused
+TC-POL-007,Quote needs a login,API,Medium,Automated,regression,tests/api/test_policies.py::test_quote_needs_a_login
+TC-POL-008,Bought policy is active and can be claimed,API,Medium,Automated,sanity regression,tests/api/test_policies.py::test_bought_policy_is_active_and_can_be_claimed
+TC-POL-009,Customer cannot choose the price,API,Medium,Automated,regression,tests/api/test_policies.py::test_customer_cannot_choose_the_price
+TC-POL-010,Adjuster cannot buy a policy,API,Medium,Automated,regression,tests/api/test_policies.py::test_adjuster_cannot_buy_a_policy
+TC-POL-011,Policy list shows only own policies,API,Medium,Automated,regression,tests/api/test_policies.py::test_policy_list_shows_only_own_policies
+TC-POL-101,Bought policy is stored for the right owner,Database,Medium,Automated,regression,tests/db/test_feature_tables.py::test_bought_policy_is_stored_for_the_right_owner
+TC-POL-102,Quote saves nothing,Database,Medium,Automated,regression,tests/db/test_feature_tables.py::test_quote_saves_nothing
+TC-POL-201,Customer gets a quote and buys the policy,Web UI,Medium,Automated,sanity regression,tests/web/test_policies_page.py::test_customer_gets_a_quote_and_buys_the_policy
+TC-POL-202,Changing the form removes the old price,Web UI,Medium,Automated,regression,tests/web/test_policies_page.py::test_changing_the_form_removes_the_old_price
+TC-POL-203,Missing or wrong values show a message,Web UI,Medium,Automated,regression,tests/web/test_policies_page.py::test_missing_or_wrong_values_show_a_message
+TC-POL-204,Adjuster sees policies but no quote form,Web UI,Medium,Automated,regression,tests/web/test_policies_page.py::test_adjuster_sees_policies_but_no_quote_form
+TC-SES-001,Health says ok,API,High,Automated,smoke regression,tests/api/test_session.py::test_health_says_ok
+TC-SES-002,Token stops working after logout,API,High,Automated,sanity regression,tests/api/test_session.py::test_token_stops_working_after_logout
+TC-SES-003,Logout ends only this session,API,High,Automated,regression,tests/api/test_session.py::test_logout_ends_only_this_session
+TC-SES-004,Logout without a token is refused,API,High,Automated,regression,tests/api/test_session.py::test_logout_without_a_token_is_refused
+TC-SES-005,Database viewer is switched off by default,API,High,Automated,regression,tests/api/test_session.py::test_database_viewer_is_switched_off_by_default
+TC-SES-201,Next user does not see the last users input,Web UI,High,Automated,regression,tests/web/test_claims_page.py::test_next_user_does_not_see_the_last_users_input
+TC-SRCH-001,Search returns only matching claims,API,Medium,Automated,sanity regression,tests/api/test_search.py::test_search_returns_only_matching_claims
+TC-SRCH-002,Search ignores upper and lower case,API,Medium,Automated,regression,tests/api/test_search.py::test_search_ignores_upper_and_lower_case
+TC-SRCH-003,Percent sign is ordinary text,API,Medium,Automated,regression,tests/api/test_search.py::test_percent_sign_is_ordinary_text
+TC-SRCH-004,No match gives an empty list not an error,API,Medium,Automated,regression,tests/api/test_search.py::test_no_match_gives_an_empty_list_not_an_error
+TC-SRCH-005,Status and search work together,API,Medium,Automated,regression,tests/api/test_search.py::test_status_and_search_work_together
+TC-SRCH-006,Sorting,API,Medium,Automated,regression,tests/api/test_search.py::test_sorting
+TC-SRCH-007,Pages together show every claim once,API,Medium,Automated,sanity regression,tests/api/test_search.py::test_pages_together_show_every_claim_once
+TC-SRCH-008,Invalid parameters are refused,API,Medium,Automated,regression,tests/api/test_search.py::test_invalid_parameters_are_refused
+TC-SRCH-009,Search never shows another customers claims,API,Medium,Automated,sanity regression,tests/api/test_search.py::test_search_never_shows_another_customers_claims
+TC-SRCH-201,Search shows only matching claims,Web UI,Medium,Automated,sanity regression,tests/web/test_claims_page.py::test_search_shows_only_matching_claims
+TC-SRCH-202,No match tells the user,Web UI,Medium,Automated,regression,tests/web/test_claims_page.py::test_no_match_tells_the_user
+TC-SRCH-203,Next and previous page,Web UI,Medium,Automated,regression,tests/web/test_claims_page.py::test_next_and_previous_page
+TC-WEB-001,Customer can log in,Web UI,Medium,Automated,smoke regression,tests/web/test_claim_flow.py::test_customer_can_log_in
+TC-WEB-002,Wrong password shows an error and stays on login,Web UI,Medium,Automated,regression,tests/web/test_claim_flow.py::test_wrong_password_shows_an_error_and_stays_on_login
+TC-WEB-003,Customer submits a claim and sees it pending,Web UI,Medium,Automated,smoke regression,tests/web/test_claim_flow.py::test_customer_submits_a_claim_and_sees_it_pending
+TC-WEB-004,Invalid amount shows a validation message,Web UI,Medium,Automated,regression,tests/web/test_claim_flow.py::test_invalid_amount_shows_a_validation_message
+TC-WEB-005,Amount over the limit shows the server error,Web UI,Medium,Automated,sanity regression,tests/web/test_claim_flow.py::test_amount_over_the_limit_shows_the_server_error
+TC-WEB-006,Double click on submit creates only one claim,Web UI,Medium,Automated,regression,tests/web/test_claim_flow.py::test_double_click_on_submit_creates_only_one_claim
+TC-WEB-007,Adjuster can approve a claim,Web UI,Medium,Automated,sanity regression,tests/web/test_claim_flow.py::test_adjuster_can_approve_a_claim
+TC-WEB-008,Customer does not see decision buttons,Web UI,Medium,Automated,regression,tests/web/test_claim_flow.py::test_customer_does_not_see_decision_buttons
+TC-WEB-009,Logout returns to the login form,Web UI,Medium,Automated,regression,tests/web/test_claim_flow.py::test_logout_returns_to_the_login_form

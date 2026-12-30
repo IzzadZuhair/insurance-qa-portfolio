@@ -1,7 +1,10 @@
 import pytest
 import requests
 
+pytestmark = pytest.mark.regression  # every test in this file; see lessons/11-test-tags
 
+
+@pytest.mark.smoke
 @pytest.mark.tc("TC-API-001")
 def test_login_with_valid_credentials_returns_token(base_url):
     response = requests.post(
@@ -13,6 +16,7 @@ def test_login_with_valid_credentials_returns_token(base_url):
     assert body["token"]
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-002")
 def test_login_with_wrong_password_is_rejected(base_url):
     response = requests.post(
@@ -27,6 +31,7 @@ def test_login_without_password_is_rejected_as_invalid(base_url):
     assert response.status_code == 422
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-004")
 def test_claims_endpoint_requires_a_token(base_url):
     assert requests.get(f"{base_url}/claims").status_code == 401
@@ -34,6 +39,7 @@ def test_claims_endpoint_requires_a_token(base_url):
     assert bad.status_code == 401
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-005")
 def test_customer_cannot_approve_a_claim(base_url, auth_headers, new_claim_id):
     response = requests.post(f"{base_url}/claims/{new_claim_id}/approve", headers=auth_headers)

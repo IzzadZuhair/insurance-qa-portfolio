@@ -5,6 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 import requests
 
+pytestmark = pytest.mark.regression  # every test in this file; see lessons/11-test-tags
+
 
 def post_claim(base_url, headers, key=None, **overrides):
     payload = {"policy_id": 1, "amount": 1200, "reason": "Windscreen"}
@@ -19,6 +21,7 @@ def count_claims(db, reason):
     return db.execute("SELECT COUNT(*) FROM claims WHERE reason = :r", {"r": reason}).scalar()
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-IDEM-001")
 def test_same_key_and_payload_creates_one_claim(base_url, auth_headers, db):
     reason = f"idem-{uuid.uuid4()}"
@@ -42,6 +45,7 @@ def test_replayed_response_is_marked_as_a_replay(base_url, auth_headers):
     assert second.headers.get("Idempotent-Replay") == "true"
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-IDEM-003")
 def test_same_key_with_different_payload_is_rejected(base_url, auth_headers, db):
     reason = f"idem-{uuid.uuid4()}"

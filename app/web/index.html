@@ -4,57 +4,158 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claims Portal</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1b1f24; }
-    h1 { font-size: 1.4rem; }
-    form, section { border: 1px solid #d0d7de; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    label { display: block; margin: .5rem 0 .2rem; font-weight: 600; }
-    input, select { padding: .4rem; width: 100%; box-sizing: border-box; }
-    button { margin-top: .75rem; padding: .45rem .9rem; cursor: pointer; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: .35rem; border-bottom: 1px solid #e5e8eb; }
-    .error { color: #b42318; }
-    .ok { color: #067647; }
-    [hidden] { display: none !important; }
-  </style>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Claims Portal</h1>
+  <!-- TESTER NOTE: data-testid gives an element a name that only tests use.
+       It stays the same when the text or the design changes. -->
 
-  <form id="login-form" data-testid="login-form">
+  <header class="topbar">
+    <h1>Claims Portal</h1>
+    <div id="user-bar" class="user-bar" hidden>
+      <span id="welcome" data-testid="welcome"></span>
+      <button type="button" id="logout" class="secondary" data-testid="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <!-- ===== LOGIN ===== -->
+  <form id="login-form" class="card login" data-testid="login-form">
+    <h2>Log in</h2>
     <label for="username">Username</label>
     <input id="username" data-testid="username" autocomplete="username">
     <label for="password">Password</label>
     <input id="password" data-testid="password" type="password" autocomplete="current-password">
     <button type="submit" data-testid="login-button">Log in</button>
     <p id="login-error" class="error" data-testid="login-error" role="alert"></p>
+    <p class="hint">Practice accounts: customer1, customer2 and adjuster1. The password is pass123.</p>
   </form>
 
-  <div id="main" hidden>
-    <p data-testid="welcome" id="welcome"></p>
-    <button type="button" data-testid="logout-button" id="logout">Log out</button>
+  <!-- ===== AFTER LOGIN ===== -->
+  <main id="main" hidden>
+    <nav class="tabs" aria-label="Pages">
+      <button type="button" id="tab-claims" data-testid="tab-claims" aria-current="page">Claims</button>
+      <button type="button" id="tab-policies" data-testid="tab-policies">Policies</button>
+    </nav>
 
-    <form id="claim-form" data-testid="claim-form">
-      <h2>Submit a claim</h2>
-      <label for="policy">Policy</label>
-      <select id="policy" data-testid="policy-select"></select>
-      <label for="amount">Amount (RM)</label>
-      <input id="amount" data-testid="amount" inputmode="numeric">
-      <label for="reason">Reason</label>
-      <input id="reason" data-testid="reason" maxlength="200">
-      <button type="submit" id="submit-claim" data-testid="submit-claim">Submit claim</button>
-      <p id="message" data-testid="message" role="status"></p>
+    <!-- ----- Page 1: claims ----- -->
+    <div id="claims-page" data-testid="claims-page">
+      <dl class="totals" data-testid="dashboard">
+        <div><dt>Claims</dt><dd id="total-claims" data-testid="total-claims">0</dd></div>
+        <div><dt>Waiting for a decision</dt><dd id="pending-claims" data-testid="pending-claims">0</dd></div>
+        <div><dt>Approved (RM)</dt><dd id="approved-amount" data-testid="approved-amount">0</dd></div>
+        <div><dt>Paid (RM)</dt><dd id="paid-amount" data-testid="paid-amount">0</dd></div>
+      </dl>
+
+      <div class="columns">
+        <form id="claim-form" class="card" data-testid="claim-form">
+          <h2>Submit a claim</h2>
+          <label for="policy">Policy</label>
+          <select id="policy" data-testid="policy-select"></select>
+          <label for="amount">Amount (RM)</label>
+          <input id="amount" data-testid="amount" inputmode="numeric">
+          <label for="reason">Reason</label>
+          <input id="reason" data-testid="reason" maxlength="200">
+          <button type="submit" id="submit-claim" data-testid="submit-claim">Submit claim</button>
+          <p id="message" data-testid="message" role="status"></p>
+        </form>
+
+        <section class="card wide">
+          <h2>Claims</h2>
+          <form id="filter-form" class="filters" data-testid="filter-form">
+            <div>
+              <label for="search">Reason contains</label>
+              <input id="search" data-testid="search" maxlength="200">
+            </div>
+            <div>
+              <label for="status-filter">Status</label>
+              <select id="status-filter" data-testid="status-filter">
+                <option value="">All</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
+            <div>
+              <label for="sort">Sort by</label>
+              <select id="sort" data-testid="sort">
+                <option value="newest">Newest</option>
+                <option value="amount_high">Highest amount</option>
+                <option value="amount_low">Lowest amount</option>
+              </select>
+            </div>
+            <button type="submit" class="secondary" data-testid="apply-filters">Apply</button>
+          </form>
+
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>ID</th><th>Policy</th><th class="number">Amount (RM)</th><th>Reason</th><th>Status</th><th></th></tr></thead>
+              <tbody id="claims" data-testid="claims"></tbody>
+            </table>
+          </div>
+          <p id="no-claims" class="hint" data-testid="no-claims" hidden>No claims found.</p>
+
+          <div class="pager">
+            <button type="button" id="previous-page" class="secondary" data-testid="previous-page">Previous</button>
+            <span id="page-info" data-testid="page-info"></span>
+            <button type="button" id="next-page" class="secondary" data-testid="next-page">Next</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ----- Page 2: policies ----- -->
+    <div id="policies-page" class="columns" data-testid="policies-page" hidden>
+      <form id="quote-form" class="card" data-testid="quote-form">
+        <h2>Get a quote</h2>
+        <label for="product">Product</label>
+        <select id="product" data-testid="product">
+          <option>Motor</option>
+          <option>Travel</option>
+          <option>Home</option>
+        </select>
+        <label for="age">Age (18 to 75)</label>
+        <input id="age" data-testid="age" inputmode="numeric">
+        <label for="coverage">Coverage in RM (1000 to 50000, in steps of 1000)</label>
+        <input id="coverage" data-testid="coverage" inputmode="numeric">
+        <button type="submit" data-testid="get-quote">Get quote</button>
+        <p id="quote-message" data-testid="quote-message" role="status"></p>
+        <div id="quote-result" class="quote" data-testid="quote-result" hidden>
+          <p>Price for one year: <strong>RM <span id="premium" data-testid="premium"></span></strong></p>
+          <button type="button" id="buy-policy" data-testid="buy-policy">Buy this policy</button>
+        </div>
+      </form>
+
+      <section class="card wide">
+        <h2>Policies</h2>
+        <ul id="policies" class="policies" data-testid="policies"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== ONE CLAIM: opens on top of the page ===== -->
+  <dialog id="claim-dialog" data-testid="claim-dialog" aria-labelledby="claim-title">
+    <div class="dialog-head">
+      <h2 id="claim-title" data-testid="claim-title"></h2>
+      <button type="button" id="close-claim" class="secondary" data-testid="close-claim">Close</button>
+    </div>
+    <p id="claim-summary" data-testid="claim-summary"></p>
+    <button type="button" id="pay-claim" data-testid="pay-claim" hidden>Pay this claim</button>
+    <p id="claim-message" data-testid="claim-message" role="status"></p>
+
+    <h3>History</h3>
+    <ul id="history" class="lines" data-testid="history"></ul>
+
+    <h3>Notes</h3>
+    <ul id="notes" class="lines" data-testid="notes"></ul>
+    <form id="note-form" data-testid="note-form">
+      <label for="note-text">Add a note</label>
+      <textarea id="note-text" data-testid="note-text" rows="2" maxlength="500"></textarea>
+      <button type="submit" id="add-note" data-testid="add-note">Add note</button>
     </form>
-
-    <section>
-      <h2>Claims</h2>
-      <table>
-        <thead><tr><th>ID</th><th>Policy</th><th>Amount</th><th>Reason</th><th>Status</th><th></th></tr></thead>
-        <tbody id="claims" data-testid="claims"></tbody>
-      </table>
-    </section>
-  </div>
+  </dialog>
 
   <script src="app.js"></script>
+  <script src="tester-tools.js"></script>
 </body>
 </html>

@@ -6,6 +6,8 @@ import requests
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError
 
+pytestmark = pytest.mark.regression  # every test in this file; see lessons/11-test-tags
+
 
 def insert_claim(db, policy_id=1, amount=100, status="PENDING", reason="db-test"):
     with db.engine.begin() as connection:
@@ -18,6 +20,7 @@ def insert_claim(db, policy_id=1, amount=100, status="PENDING", reason="db-test"
         )
 
 
+@pytest.mark.smoke
 @pytest.mark.tc("TC-DB-001")
 def test_expected_tables_exist(server, db):
     tables = set(inspect(db.engine).get_table_names())
@@ -56,6 +59,7 @@ def test_idempotency_key_is_unique_per_user(server, db):
             connection.execute(sql, {"k": key})
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-DB-006")
 def test_claim_created_by_the_api_is_stored_correctly(base_url, auth_headers, db):
     reason = f"db-{uuid.uuid4()}"
@@ -73,6 +77,7 @@ def test_claim_created_by_the_api_is_stored_correctly(base_url, auth_headers, db
     assert tuple(row) == (1, 777, "PENDING", None)
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-DB-007")
 def test_rejected_request_leaves_no_row_behind(base_url, auth_headers, db):
     reason = f"db-{uuid.uuid4()}"

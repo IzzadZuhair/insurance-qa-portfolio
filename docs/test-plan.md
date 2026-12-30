@@ -1,7 +1,7 @@
 # Test plan: insurance claims system
 
 ## Scope
-A customer submits claims against a policy. An adjuster approves or rejects them.
+A customer gets a quote, buys a policy and submits claims against it. An adjuster approves or rejects the claims and pays the approved ones. Both can search claims, add notes, and see the history and totals.
 
 In scope (phase 1): API, web UI, database, idempotency and concurrency.
 Planned: performance (JMeter), AI failure triage, mobile (Appium on a real phone).
@@ -13,14 +13,31 @@ Planned: performance (JMeter), AI failure triage, mobile (Appium on a real phone
 | Two adjusters decide the same claim at once | Conflicting final status | TC-CON-001, TC-CON-002 |
 | Amount above the coverage limit | Overpayment | TC-API-011, TC-API-013 |
 | Customer sees or changes another customer's data | Privacy breach | TC-API-019, TC-API-022, TC-API-023 |
-| Wrong role performs an action | Fraud | TC-API-005, TC-API-006, TC-WEB-008 |
+| Wrong role performs an action | Fraud | TC-API-005, TC-API-006, TC-WEB-008, TC-PAY-006, TC-POL-010 |
+| A claim is paid twice | Money is lost | TC-PAY-004, TC-PAY-005, TC-PAY-103 |
+| A claim is paid without approval | Fraud | TC-PAY-002, TC-PAY-003 |
+| Notes, history or search show another customer's data | Privacy breach | TC-NOTE-002, TC-HIST-003, TC-SRCH-009 |
+| A wrong premium | Every policy is sold at the wrong price | TC-POL-002, TC-POL-003 |
+| A token still works after logout | Account abuse | TC-SES-002 |
+| Wrong totals | Wrong business decisions | TC-DASH-001, TC-DASH-101 |
 | Bad data reaches the database | Corrupt records | TC-DB-002 to 005, TC-DB-007 |
 
 ## Test design techniques used
 - Boundary values: amount 0, 1, 5000 (limit), 5001; reason length 200 and 201
 - Equivalence classes: valid, expired and foreign policy; customer and adjuster roles
-- State transitions: PENDING to APPROVED or REJECTED, and no way back
+- State transitions: PENDING to APPROVED or REJECTED, and no way back; payment only from APPROVED
+- Decision table: premium by product and age group
+- Before and after comparison: dashboard totals
 - Error guessing: double submit, parallel requests, reused idempotency key
+
+## Test sets
+| Tag | Purpose | When |
+| --- | --- | --- |
+| `smoke` | is the build alive? | first step in CI, on every build |
+| `sanity` | the main rules of each feature | after a change to that feature |
+| `regression` | every numbered test | before a merge or release |
+
+Counts for each feature: `docs/test-cases/coverage-matrix.md`. Known gaps: `docs/test-cases/feature-guide.md`.
 
 ## Environments
 - Local: SQLite, API started by the test session
