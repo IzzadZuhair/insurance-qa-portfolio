@@ -3,6 +3,8 @@ import uuid
 import pytest
 import requests
 
+pytestmark = pytest.mark.regression  # every test in this file; see lessons/11-test-tags
+
 ADJUSTER_ID = 3  # seeded user adjuster1
 
 
@@ -13,6 +15,7 @@ def submit(base_url, headers, **overrides):
 
 
 # ---------- creating claims: valid ----------
+@pytest.mark.smoke
 @pytest.mark.tc("TC-API-010")
 def test_create_claim_returns_pending_claim(base_url, auth_headers):
     response = submit(base_url, auth_headers, amount=1200, reason="Windscreen")
@@ -24,6 +27,7 @@ def test_create_claim_returns_pending_claim(base_url, auth_headers):
     assert body["decided_by"] is None
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-011")
 def test_amount_equal_to_coverage_limit_is_accepted(base_url, auth_headers):
     assert submit(base_url, auth_headers, amount=5000).status_code == 201
@@ -36,6 +40,7 @@ def test_amount_must_be_greater_than_zero(base_url, auth_headers, amount):
     assert submit(base_url, auth_headers, amount=amount).status_code == 422
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-013")
 def test_amount_one_above_coverage_limit_is_rejected(base_url, auth_headers):
     response = submit(base_url, auth_headers, amount=5001)
@@ -93,6 +98,7 @@ def test_get_claim_by_id(base_url, auth_headers, new_claim_id):
     assert response.json()["id"] == new_claim_id
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-022")
 def test_customer_cannot_read_another_customers_claim(base_url, customer2_headers, new_claim_id):
     response = requests.get(f"{base_url}/claims/{new_claim_id}", headers=customer2_headers)
@@ -113,6 +119,7 @@ def test_adjuster_sees_all_claims(base_url, adjuster_headers, new_claim_id):
 
 
 # ---------- decisions ----------
+@pytest.mark.smoke
 @pytest.mark.tc("TC-API-025")
 def test_adjuster_can_approve_a_pending_claim(base_url, adjuster_headers, new_claim_id):
     response = requests.post(f"{base_url}/claims/{new_claim_id}/approve", headers=adjuster_headers)
@@ -121,6 +128,7 @@ def test_adjuster_can_approve_a_pending_claim(base_url, adjuster_headers, new_cl
     assert response.json()["decided_by"] == ADJUSTER_ID
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-026")
 def test_adjuster_can_reject_a_pending_claim(base_url, adjuster_headers, new_claim_id):
     response = requests.post(f"{base_url}/claims/{new_claim_id}/reject", headers=adjuster_headers)
@@ -128,6 +136,7 @@ def test_adjuster_can_reject_a_pending_claim(base_url, adjuster_headers, new_cla
     assert response.json()["status"] == "REJECTED"
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-API-027")
 def test_approving_twice_returns_conflict(base_url, adjuster_headers, new_claim_id):
     url = f"{base_url}/claims/{new_claim_id}/approve"

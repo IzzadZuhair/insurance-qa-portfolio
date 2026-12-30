@@ -17,13 +17,18 @@ from app.api.db import make_engine
 ROOT = Path(__file__).resolve().parents[1]
 
 
-# ---------- traceability: every test carries a test case ID ----------
+# ---------- traceability: every test carries a test case ID and a tag ----------
 def pytest_collection_modifyitems(config, items):
     seen: dict[str, str] = {}
     for item in items:
         marker = item.get_closest_marker("tc")
         if marker is None:
             continue
+        if item.get_closest_marker("regression") is None:
+            raise pytest.UsageError(
+                f"{item.name} has a test case ID but no regression tag. Put this line under the "
+                "imports: pytestmark = pytest.mark.regression (see lessons/11-test-tags)"
+            )
         case_id, name = marker.args[0], item.originalname or item.name
         if seen.setdefault(case_id, name) != name:
             raise pytest.UsageError(f"Test case ID {case_id} is used by more than one test")
@@ -59,7 +64,7 @@ def server(tmp_path_factory):
         return
 
     port = _free_port()
-    env = {**os.environ, "DATABASE_URL": db_url}
+    env = {**os.environ, "DATABASE_URL": db_url, "TESTER_TOOLS": "0"}
     process = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "app.api.main:app", "--port", str(port), "--log-level", "warning"],
         cwd=ROOT,

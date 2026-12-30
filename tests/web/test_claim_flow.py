@@ -5,12 +5,15 @@ from playwright.sync_api import Page, expect
 
 from tests.web.pages import PortalPage
 
+pytestmark = pytest.mark.regression  # every test in this file; see lessons/11-test-tags
+
 
 @pytest.fixture
 def portal(page: Page, base_url) -> PortalPage:
     return PortalPage(page, base_url).open()
 
 
+@pytest.mark.smoke
 @pytest.mark.tc("TC-WEB-001")
 def test_customer_can_log_in(portal):
     portal.login("customer1")
@@ -25,6 +28,7 @@ def test_wrong_password_shows_an_error_and_stays_on_login(portal):
     expect(portal.page.get_by_test_id("login-form")).to_be_visible()
 
 
+@pytest.mark.smoke
 @pytest.mark.tc("TC-WEB-003")
 def test_customer_submits_a_claim_and_sees_it_pending(portal):
     reason = f"web-{uuid.uuid4()}"
@@ -46,6 +50,7 @@ def test_invalid_amount_shows_a_validation_message(portal, amount):
     expect(portal.message).to_contain_text("whole number greater than 0")
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-WEB-005")
 def test_amount_over_the_limit_shows_the_server_error(portal):
     portal.login("customer1")
@@ -64,6 +69,7 @@ def test_double_click_on_submit_creates_only_one_claim(portal):
     expect(portal.rows_with_text(reason)).to_have_count(1)
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-WEB-007")
 def test_adjuster_can_approve_a_claim(portal, new_claim_id):
     portal.login("adjuster1")

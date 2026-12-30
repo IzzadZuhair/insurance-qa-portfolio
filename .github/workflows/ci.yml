@@ -18,9 +18,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
+      - name: Smoke tests first (if the build is dead, stop here)
+        run: pytest -m smoke
       - name: Run tests
         run: >
-          pytest tests/api tests/db tests/web
+          pytest tests/api tests/db tests/web tests/e2e
           --html=reports/report.html --self-contained-html
           --junitxml=reports/junit.xml
       - uses: actions/upload-artifact@v4

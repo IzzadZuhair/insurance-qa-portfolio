@@ -20,6 +20,9 @@ EXPECTED = {
     "test_amount_one_above_coverage_limit_is_rejected": "PB-1, TC-API-013",
     "test_approve_and_reject_at_the_same_time_only_one_wins": "PB-2, TC-CON-001",
     "test_five_parallel_approvals_only_one_succeeds": "PB-2, TC-CON-002",
+    "test_price_at_the_edges_of_each_age_group": "PB-3, TC-POL-003",
+    "test_another_customer_cannot_read_notes": "PB-4, TC-NOTE-002",
+    "test_totals_follow_a_claim_from_start_to_payment": "PB-5, TC-DASH-001",
 }
 
 

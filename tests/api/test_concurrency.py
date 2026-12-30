@@ -10,6 +10,8 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 import requests
 
+pytestmark = pytest.mark.regression  # every test in this file; see lessons/11-test-tags
+
 
 def make_claim(base_url, headers, reason=None):
     response = requests.post(
@@ -56,6 +58,7 @@ def test_approve_and_reject_at_the_same_time_only_one_wins(
     assert final == winner
 
 
+@pytest.mark.sanity
 @pytest.mark.tc("TC-CON-002")
 def test_five_parallel_approvals_only_one_succeeds(base_url, auth_headers, adjuster_headers):
     claim_id = make_claim(base_url, auth_headers)

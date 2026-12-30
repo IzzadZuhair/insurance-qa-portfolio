@@ -1,6 +1,6 @@
 # Insurance claims QA portfolio
 
-A small insurance claims system and a test automation framework around it. A customer submits claims against a policy; an adjuster approves or rejects them. The app is deliberately small: the point is the testing.
+A small insurance claims system and a test automation framework around it. A customer gets a quote, buys a policy and submits claims; an adjuster approves, rejects and pays them. Claims can be searched and have notes and a history. The app is deliberately small: the point is the testing.
 
 **Status:** phase 1 (API, web, database, CI). Performance tests, the AI triage agent and mobile are planned.
 
@@ -14,15 +14,18 @@ Risk-based. The highest risks are duplicate payouts, conflicting decisions and b
 | Idempotency and concurrency | pytest, threads | Done | `tests/api/test_idempotency.py`, `test_concurrency.py` |
 | Database | pytest, SQLAlchemy | Done | `tests/db` |
 | Web UI | Playwright for Python | Done | `tests/web` |
+| End to end | Playwright, requests, SQL | Done | `tests/e2e` |
 | CI | GitHub Actions | Done | `.github/workflows/ci.yml` |
 | Performance | JMeter | Planned (week 5) | `tests/performance` |
 | AI failure triage | Claude API | Planned (week 6) | `agent/` |
 | Mobile | Appium on a real phone | Planned (phase 2) | |
 
+Tests are tagged `smoke`, `sanity` and `regression`: `pytest -m smoke` takes a few seconds. See the [coverage matrix](docs/test-cases/coverage-matrix.md) and the [feature guide](docs/test-cases/feature-guide.md), which lists what is commonly missed and what is not covered yet.
+
 Every test is linked to a test case ID (`@pytest.mark.tc("TC-API-001")`). The list is in [docs/test-cases/test-cases.csv](docs/test-cases/test-cases.csv).
 
 ## Planted bugs
-Start the API with `PLANTED_BUGS=1` and two defects appear: an amount limit that is too generous, and a race in approve and reject. The API tests must fail in that mode, and CI checks that they do. See [docs/bugs](docs/bugs/README.md).
+Start the API with `PLANTED_BUGS=1` and five defects appear, such as an amount limit that is too generous and a race in approve and reject. The API tests must fail in that mode, and CI checks that they do. See [docs/bugs](docs/bugs/README.md).
 
 ## Quick start (Windows, macOS, Linux)
 Requires Python 3.11 or newer.
@@ -43,10 +46,14 @@ The test session starts the API by itself on a free port and uses a throwaway SQ
 Run the app by hand and open the UI:
 
 ```bash
-python -m uvicorn app.api.main:app --reload
+python tools/run_app.py         # add --bugs for the build with planted bugs
 # open http://127.0.0.1:8000  (customer1 / pass123, adjuster1 / pass123)
 # API docs: http://127.0.0.1:8000/docs
 ```
+
+Click **Tester tools** in the top bar to see locators, API requests and database rows next to the page. The database view needs no login, so it is on only with `tools/run_app.py` (it sets `TESTER_TOOLS=1`). Never switch it on for a real system.
+
+If you have an `insurance.db` from an older version, delete it: the tables have changed.
 
 Optional settings:
 
@@ -55,6 +62,7 @@ Optional settings:
 | `TEST_DATABASE_URL` | Run the tests against PostgreSQL (see `docker-compose.yml`) |
 | `BASE_URL` | Test an API that is already running |
 | `PLANTED_BUGS=1` | Switch on the deliberate defects |
+| `TESTER_TOOLS=1` | Show database tables in the browser (learning only) |
 
 ## Low-memory laptop tips
 - Skip Docker; SQLite is the default.
@@ -68,7 +76,7 @@ Optional settings:
 ```
 app/api        FastAPI service (models, database, endpoints)
 app/web        Plain HTML and JavaScript UI
-tests/         api, db, web, performance (planned)
+tests/         api, db, web, e2e, performance (planned)
 docs/          test plan, test cases, bugs, progress log
 lessons/       lesson index and study material
 tools/         helper scripts
