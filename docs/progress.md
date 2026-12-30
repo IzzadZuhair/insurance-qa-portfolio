@@ -25,12 +25,12 @@ Add three lines every Friday: what worked, what broke, what is next.
 - **Documents:** added a coverage matrix and a feature guide; updated the README and test plan.
 - **Learning:** wrote 13 lessons, plus the `/coach` and `/senior-tester` skills.
 
-### Checked on 30 December (on my laptop, SQLite)
+### Checked on 30 December (on my laptop with SQLite, then in CI)
 - Full suite: 193 passed, 0 failed. This is more than 129 because some test cases run several times with different data.
 - Planted bugs: all five were caught by the expected tests.
-- Not checked: PostgreSQL, and the CI run on GitHub.
+- CI on GitHub (pull request #1): all three checks passed, including the API and database tests on PostgreSQL.
 
 ### Next
-- Open a pull request for the 29 December work, check the CI run, then merge.
+- Review and merge pull request #1.
 - Start lesson F1 with `/coach`.
 - Later: performance tests (JMeter), AI failure triage, mobile.
