@@ -35,7 +35,7 @@ Follow this order. The numbers of the main lessons match the project plan, not t
 | 6 | [02 API testing and test design](02-api-testing/lesson.md) | choosing cases, permissions | `tests/api/test_claims.py` |
 | 7 | [04 Database validation](04-database-validation/lesson.md) | stored data, constraints | `tests/db` |
 | 8 | [03 Web automation](03-web-automation/lesson.md) | locators, waiting, page objects | `tests/web` |
-| 9 | 01 Idempotency and concurrency | retries, race conditions | `tests/api/test_idempotency.py`, `test_concurrency.py` |
+| 9 | [01 Idempotency and concurrency](01-idempotency-concurrency/lesson.md) | retries, race conditions | `tests/api/test_idempotency.py`, `test_concurrency.py` |
 | 10 | [06 CI/CD and framework engineering](06-ci-cd-and-engineering/lesson.md) | pipeline, design decisions, git | `.github/workflows/ci.yml` |
 | 11 | [11 Smoke, sanity and regression](11-test-tags/lesson.md) | which tests to run when | `pytest.ini` |
 | 12 | [12 Checking with the browser](12-browser-devtools/lesson.md) | locators, requests and rows by hand | `app/web` |
@@ -43,8 +43,6 @@ Follow this order. The numbers of the main lessons match the project plan, not t
 | 14 | [10 Capstone](10-capstone/lesson.md) | build, test and teach a feature | everything |
 
 You can take 12 right after F3, and 11 right after F5.
-
-Lesson 01 text, practice, answers and Q&A are in the study plan document; copy them into `lessons/01-idempotency-concurrency/`.
 
 Later: 05 Performance testing with JMeter, 07 AI agents, orchestration and guardrails, 08 Claude architecture, 09 Mobile automation with Appium.
 
