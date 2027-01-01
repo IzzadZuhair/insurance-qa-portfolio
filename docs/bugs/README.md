@@ -13,6 +13,27 @@ Record each defect as a GitHub Issue with the label `bug`, and summarise it here
 
 To see them in the browser: `python tools/run_app.py --bugs`.
 
+## Defects found by the performance tests
+These are real, not planted, and **open**. Evidence: [performance report](../performance-report.md).
+
+### PERF-1: with about 200 readers on SQLite the app stops answering
+- **Environment:** normal build, SQLite, 2,000 claims. PostgreSQL passed the same test.
+- **Steps:** `python tools/run_load_test.py load-read`
+- **Expected:** p95 at most 500 ms, at most 1% errors
+- **Actual:** after about 30 seconds every request times out
+- **Cause:** `GET /dashboard` (`app/api/dashboard.py`) loads every claim into Python to count and add them. With many requests at once, 40 threads do this together and slow each other down. It gets worse with every new claim.
+- **Suggested fix:** let the database do it with `COUNT` and `SUM`. Tried in a copy: 0% errors.
+- **Severity:** high
+
+### PERF-2: after an overload the app does not recover
+- **Environment:** normal build, SQLite
+- **Steps:** `python tools/run_load_test.py spike`
+- **Expected:** back within the limits after the extra users leave
+- **Actual:** 100% errors until the end of the run, with only 20 users left. The log shows `QueuePool limit of size 5 overflow 10 reached`.
+- **Cause:** the app has 40 worker threads but at most 15 database connections (`app/api/db.py`). Requests that hold a connection wait for a thread, and the threads wait for a connection.
+- **Suggested fix:** more connections, or a limit on how many requests run at once. Tried in a copy without a limit on connections: the app recovered. For PostgreSQL choose a number below its own maximum (100 by default).
+- **Severity:** high
+
 ## Bug report template
 - **Title:** short and specific
 - **Environment:** build, database, browser

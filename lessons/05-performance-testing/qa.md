@@ -16,7 +16,7 @@ Taking a value from one answer and using it in a later request. Here, the token 
 The window uses memory and processor time that disturb the measurement. It is for building and debugging the plan.
 
 **Tell me about a performance bug you found.**
-Use PERF-1: what you ran, what you saw, how you found the cause, and how you proved it. Say it in your own words, after you have repeated the run yourself.
+Use PERF-1 and PERF-2: what you ran, what you saw, how you found the cause, and how you proved it. Say it in your own words, after you have repeated the run yourself.
 
 **The load test passed. Is the system fine?**
 Only for this load, this data and this machine. I would also check that the data is right, and ask how the test environment differs from production.

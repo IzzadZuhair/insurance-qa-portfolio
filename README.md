@@ -28,7 +28,7 @@ Every test is linked to a test case ID (`@pytest.mark.tc("TC-API-001")`). The li
 Start the API with `PLANTED_BUGS=1` and five defects appear, such as an amount limit that is too generous and a race in approve and reject. The API tests must fail in that mode, and CI checks that they do. See [docs/bugs](docs/bugs/README.md).
 
 ## Performance tests
-`python tools/run_load_test.py quick` starts the app, runs JMeter against it, compares the numbers with the limits and checks the database. They found two real defects that the functional tests could not see: [PERF-1 and PERF-2](docs/bugs/README.md). Setup and the list of tests: [tests/performance](tests/performance/README.md).
+`python tools/run_load_test.py quick` starts the app, runs JMeter against it, compares the numbers with the limits and checks the database. They found two real defects that the functional tests could not see: on SQLite the app stops answering at about 200 readers, and it stays down after the crowd has left ([PERF-1 and PERF-2](docs/bugs/README.md)). Setup and the list of tests: [tests/performance](tests/performance/README.md).
 
 ## Quick start (Windows, macOS, Linux)
 Requires Python 3.11 or newer.

@@ -18,7 +18,7 @@ Ten answers in ms: 80, 90, 90, 100, 100, 110, 120, 130, 900, 4000.
 3. Write `percentile(values, percent)` in `tests/practice/test_percentile.py`, with a test that uses these values. Do not look at `tools/run_load_test.py` first.
 
 ## 3. Find the breaking point (must do)
-Run `stress`, here or on GitHub (**Actions > Performance > Run workflow**).
+Run `stress` on your computer, which uses SQLite. GitHub uses PostgreSQL, where the result can be different.
 1. In which part of the run does it leave the limits? How many users are there?
 2. What does `server.log` say?
 3. Write a bug report with the template in `docs/bugs/README.md`. Only then compare it with the one that is there.

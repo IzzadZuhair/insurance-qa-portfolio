@@ -32,4 +32,9 @@ Add three lines every Friday: what worked, what broke, what is next.
 
 ### Next
 - Start lesson F1 with `/coach`.
-- Later: performance tests (JMeter), AI failure triage, mobile.
+- Later: performance tests (JMeter, done on 1 January), AI failure triage, mobile.
+
+## Update: 1 January 2027
+- Worked: JMeter performance tests (baseline, load, stress, spike, soak and a decision race), a runner that also checks the database, a GitHub workflow and lesson 05.
+- Broke: on SQLite the app stops answering at about 200 readers and does not recover (PERF-1 and PERF-2, open). See [the report](performance-report.md).
+- Next: fix both defects and run the same tests again.

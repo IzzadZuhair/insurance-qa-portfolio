@@ -24,7 +24,7 @@ def test_percentile():
 ```
 Tools calculate percentiles in slightly different ways, so small differences between two tools are normal.
 
-**3.** See PERF-1 in [docs/bugs](../../docs/bugs/README.md), and the numbers in [docs/performance-report.md](../../docs/performance-report.md). Your number of users may differ from ours, because your computer differs. The pattern should be the same: fast, and then suddenly nothing at all.
+**3.** See PERF-1 and PERF-2 in [docs/bugs](../../docs/bugs/README.md), and the numbers in [docs/performance-report.md](../../docs/performance-report.md). Your number of users may differ from ours, because your computer differs. The pattern should be the same: fast, and then suddenly nothing at all.
 
 **4.**
 1. 0%. Both 200 and 409 are valid answers.

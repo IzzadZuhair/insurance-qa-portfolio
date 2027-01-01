@@ -55,7 +55,7 @@ The stress test gives the symptom: at some number of users, the time jumps. Then
 3. Which resource was full: processor, memory, threads, or database connections?
 4. Change **one** thing and run the same test again.
 
-Our stress test found a real defect in this way. Try exercise 3 before you read about it in [docs/bugs](../../docs/bugs/README.md).
+Our tests found two real defects in this way, and step 4 showed which defect did what. Try exercise 3 before you read about it in [docs/bugs](../../docs/bugs/README.md).
 
 ## Be honest about the numbers
 JMeter, the app and the database share one computer here, so they compete. These numbers compare one version of the app with another. They do not predict production.
