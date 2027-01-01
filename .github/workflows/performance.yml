@@ -1,0 +1,87 @@
+name: Performance
+
+# Load tests are slow and need a quiet machine, so they do not run on every change.
+# By hand: Actions > Performance > Run workflow, then choose a test.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Which test to run
+        type: choice
+        default: load-read
+        options: [quick, baseline, load-submit, load-read, stress, spike, soak, race]
+  pull_request:
+    paths:
+      - "tests/performance/**"
+      - "tools/run_load_test.py"
+      - ".github/workflows/performance.yml"
+
+permissions:
+  contents: read
+
+env:
+  JMETER_VERSION: "5.6.3"
+  JMETER_SHA512: 5978a1a35edb5a7d428e270564ff49d2b1b257a65e17a759d259a9283fc17093e522fe46f474a043864aea6910683486340706d745fcdf3db1505fd71e689083
+
+jobs:
+  performance:
+    name: ${{ matrix.test }} (PostgreSQL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # A pull request gets the two short tests. Each one has its own machine.
+        test: ${{ fromJSON(github.event_name == 'pull_request' && '["quick", "race"]' || format('["{0}"]', inputs.test)) }}
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: claims
+          POSTGRES_PASSWORD: claims
+          POSTGRES_DB: claims
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U claims"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg2://claims:claims@localhost:5432/claims
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: actions/cache@v4
+        with:
+          path: ~/jmeter.tgz
+          key: jmeter-${{ env.JMETER_VERSION }}
+      - name: Install JMeter
+        run: |
+          [ -f ~/jmeter.tgz ] || curl -fsSL -o ~/jmeter.tgz "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-$JMETER_VERSION.tgz"
+          echo "$JMETER_SHA512  $HOME/jmeter.tgz" | sha512sum -c
+          tar xzf ~/jmeter.tgz -C "$RUNNER_TEMP"
+          echo "JMETER_HOME=$RUNNER_TEMP/apache-jmeter-$JMETER_VERSION" >> "$GITHUB_ENV"
+      - name: Run the test
+        run: python tools/run_load_test.py ${{ matrix.test }}
+      - name: The race test must catch planted bug PB-2
+        if: matrix.test == 'race'
+        run: |
+          python tools/run_load_test.py race --bugs || true
+          # Look for the reason. A crash would also "fail", but it would prove nothing.
+          grep "do not have exactly one decision" reports/performance/race-bugs/summary.md
+      - name: Show the numbers on the run page
+        if: always()
+        run: cat reports/performance/*/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-${{ matrix.test }}
+          path: reports/performance/

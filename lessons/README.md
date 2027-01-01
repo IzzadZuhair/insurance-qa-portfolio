@@ -37,16 +37,17 @@ Follow this order. The numbers of the main lessons match the project plan, not t
 | 8 | [03 Web automation](03-web-automation/lesson.md) | locators, waiting, page objects | `tests/web` |
 | 9 | 01 Idempotency and concurrency | retries, race conditions | `tests/api/test_idempotency.py`, `test_concurrency.py` |
 | 10 | [06 CI/CD and framework engineering](06-ci-cd-and-engineering/lesson.md) | pipeline, design decisions, git | `.github/workflows/ci.yml` |
-| 11 | [11 Smoke, sanity and regression](11-test-tags/lesson.md) | which tests to run when | `pytest.ini` |
-| 12 | [12 Checking with the browser](12-browser-devtools/lesson.md) | locators, requests and rows by hand | `app/web` |
-| 13 | [13 Coverage by feature](13-coverage-by-feature/lesson.md) | finding what is missing | `docs/test-cases` |
-| 14 | [10 Capstone](10-capstone/lesson.md) | build, test and teach a feature | everything |
+| 11 | [05 Performance testing with JMeter](05-performance-testing/lesson.md) | load, stress, spike, soak, p95 | `tests/performance` |
+| 12 | [11 Smoke, sanity and regression](11-test-tags/lesson.md) | which tests to run when | `pytest.ini` |
+| 13 | [12 Checking with the browser](12-browser-devtools/lesson.md) | locators, requests and rows by hand | `app/web` |
+| 14 | [13 Coverage by feature](13-coverage-by-feature/lesson.md) | finding what is missing | `docs/test-cases` |
+| 15 | [10 Capstone](10-capstone/lesson.md) | build, test and teach a feature | everything |
 
 You can take 12 right after F3, and 11 right after F5.
 
 Lesson 01 text, practice, answers and Q&A are in the study plan document; copy them into `lessons/01-idempotency-concurrency/`.
 
-Later: 05 Performance testing with JMeter, 07 AI agents, orchestration and guardrails, 08 Claude architecture, 09 Mobile automation with Appium.
+Later: 07 AI agents, orchestration and guardrails, 08 Claude architecture, 09 Mobile automation with Appium.
 
 ## Inside each lesson
 - `lesson.md`: the ideas, with real code.
