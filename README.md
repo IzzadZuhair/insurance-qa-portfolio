@@ -2,7 +2,7 @@
 
 A small insurance claims system and a test automation framework around it. A customer gets a quote, buys a policy and submits claims; an adjuster approves, rejects and pays them. Claims can be searched and have notes and a history. The app is deliberately small: the point is the testing.
 
-**Status:** phase 1 (API, web, database, CI). Performance tests, the AI triage agent and mobile are planned.
+**Status:** API, web, database, CI and performance tests are done. The AI triage agent and mobile are planned.
 
 ## Test strategy
 Risk-based. The highest risks are duplicate payouts, conflicting decisions and bad data, so the suite concentrates on idempotency, concurrency and database validation. See [docs/test-plan.md](docs/test-plan.md).
@@ -16,7 +16,7 @@ Risk-based. The highest risks are duplicate payouts, conflicting decisions and b
 | Web UI | Playwright for Python | Done | `tests/web` |
 | End to end | Playwright, requests, SQL | Done | `tests/e2e` |
 | CI | GitHub Actions | Done | `.github/workflows/ci.yml` |
-| Performance | JMeter | Planned (week 5) | `tests/performance` |
+| Performance (baseline, load, stress, spike, soak) | JMeter | Done | `tests/performance`, [results](docs/performance-report.md) |
 | AI failure triage | Claude API | Planned (week 6) | `agent/` |
 | Mobile | Appium on a real phone | Planned (phase 2) | |
 
@@ -26,6 +26,9 @@ Every test is linked to a test case ID (`@pytest.mark.tc("TC-API-001")`). The li
 
 ## Planted bugs
 Start the API with `PLANTED_BUGS=1` and five defects appear, such as an amount limit that is too generous and a race in approve and reject. The API tests must fail in that mode, and CI checks that they do. See [docs/bugs](docs/bugs/README.md).
+
+## Performance tests
+`python tools/run_load_test.py quick` starts the app, runs JMeter against it, compares the numbers with the limits and checks the database. They found two real defects that the functional tests could not see: on SQLite the app stops answering at about 200 readers, and it stays down after the crowd has left ([PERF-1 and PERF-2](docs/bugs/README.md)). Setup and the list of tests: [tests/performance](tests/performance/README.md).
 
 ## Quick start (Windows, macOS, Linux)
 Requires Python 3.11 or newer.
@@ -76,9 +79,9 @@ Optional settings:
 ```
 app/api        FastAPI service (models, database, endpoints)
 app/web        Plain HTML and JavaScript UI
-tests/         api, db, web, e2e, performance (planned)
+tests/         api, db, web, e2e, performance
 docs/          test plan, test cases, bugs, progress log
 lessons/       lesson index and study material
 tools/         helper scripts
-.github/       CI workflow
+.github/       CI and performance workflows
 ```

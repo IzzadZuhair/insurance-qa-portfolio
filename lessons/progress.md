@@ -35,6 +35,7 @@ Status: todo, started, done. Teach-back is scored 1 to 4; 3 is needed for "done"
 | 03 Web automation | todo | | |
 | 01 Idempotency and concurrency | todo | | |
 | 06 CI/CD and framework engineering | todo | | |
+| 05 Performance testing with JMeter | todo | | |
 | 11 Smoke, sanity and regression | todo | | |
 | 12 Checking with the browser | todo | | |
 | 13 Coverage by feature | todo | | |

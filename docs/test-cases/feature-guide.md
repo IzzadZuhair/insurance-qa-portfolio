@@ -128,7 +128,7 @@ All test cases are in [test-cases.csv](test-cases.csv), and the counts are in [c
 **Worst case:** a manager decides with a wrong number.
 **Covered:** each step of a claim (TC-DASH-001), rejected claims (002), own claims only (003), a comparison with SQL (101), and the page itself (201).
 **Commonly missed:** testing on an empty database, where 0 equals 0 and everything passes.
-**Not covered:** totals for a very large number of claims.
+**Not covered:** whether the totals are right for a very large number of claims. Speed is covered by the performance tests, which found PERF-1 here (see `docs/bugs`).
 
 ## Whole journeys (end to end)
 **Purpose:** prove that the page, the server and the database agree when several features are used together.

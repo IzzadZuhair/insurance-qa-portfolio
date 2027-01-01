@@ -3,8 +3,8 @@
 ## Scope
 A customer gets a quote, buys a policy and submits claims against it. An adjuster approves or rejects the claims and pays the approved ones. Both can search claims, add notes, and see the history and totals.
 
-In scope (phase 1): API, web UI, database, idempotency and concurrency.
-Planned: performance (JMeter), AI failure triage, mobile (Appium on a real phone).
+In scope: API, web UI, database, idempotency and concurrency, performance (JMeter).
+Planned: AI failure triage, mobile (Appium on a real phone).
 
 ## Risks and what covers them
 | Risk | Why it matters | Covered by |
@@ -20,6 +20,8 @@ Planned: performance (JMeter), AI failure triage, mobile (Appium on a real phone
 | A wrong premium | Every policy is sold at the wrong price | TC-POL-002, TC-POL-003 |
 | A token still works after logout | Account abuse | TC-SES-002 |
 | Wrong totals | Wrong business decisions | TC-DASH-001, TC-DASH-101 |
+| The app is slow or stops when many people use it | No claims can be handled, for example after a flood | `load-read`, `load-submit`, `stress`, `spike`, `soak` |
+| A confirmed claim is lost under load | The customer is never paid | the database check in every load test |
 | Bad data reaches the database | Corrupt records | TC-DB-002 to 005, TC-DB-007 |
 
 ## Test design techniques used
@@ -41,11 +43,13 @@ Counts for each feature: `docs/test-cases/coverage-matrix.md`. Known gaps: `docs
 
 ## Environments
 - Local: SQLite, API started by the test session
-- CI: GitHub Actions with SQLite (API, DB, web) and PostgreSQL (API, DB)
+- CI: GitHub Actions with SQLite (API, DB, web) and PostgreSQL (API, DB, performance)
 
 ## Entry and exit criteria
 Entry: the API starts and `/health` returns ok.
 Exit: all tests pass on the clean build; with `PLANTED_BUGS=1` the API tests fail (the suite detects the defects).
+
+Performance limits: p95 at most 500 ms for each kind of request, at most 1% errors, and no confirmed claim missing. User numbers are assumptions, because there are no real users to measure.
 
 ## Test data
 Seeded users `customer1`, `customer2`, `adjuster1` (password `pass123`).
